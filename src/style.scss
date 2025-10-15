@@ -1,0 +1,37 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding-top: 128px;
+  padding-left: 128px;
+}
+
+.slider {
+  max-width: 512px;
+  overflow: hidden;
+
+  .slide-list {
+    --slides-per-view: 2;
+    --slide-gap: 16px;
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% / var(--slides-per-view));
+    margin-left: calc(-1 * var(--slide-gap));
+
+    .slide {
+      padding-left: var(--slide-gap);
+
+      img, iframe {
+        width: 100%;
+        height: auto;
+
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+    }
+  }
+}
